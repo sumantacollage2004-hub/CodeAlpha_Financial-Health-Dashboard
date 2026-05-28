@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FinPulse — SME Financial Intelligence</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=IBM+Plex+Mono:wght@400;600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-brand">
+    <div class="brand-icon"><span>FP</span></div>
+    <div class="brand-text">
+      <div class="brand-name">FinPulse</div>
+      <div class="brand-tagline">Financial Intelligence</div>
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <a href="#" class="nav-item active" data-section="overview">
+      <svg viewBox="0 0 24 24"><path d="M3 3h8v8H3zm10 0h8v8h-8zM3 13h8v8H3zm10 5h2v-2h-2zm0-4h2v2h2v-2h-2v-2h-2zm4 4h2v2h-2z"/></svg>
+      Overview
+    </a>
+    <a href="#" class="nav-item" data-section="income">
+      <svg viewBox="0 0 24 24"><path d="M7 2h10a2 2 0 012 2v16a2 2 0 01-2 2H7a2 2 0 01-2-2V4a2 2 0 012-2zm0 2v16h10V4H7zm2 3h6v1H9zm0 3h6v1H9zm0 3h4v1H9z"/></svg>
+      Income Statement
+    </a>
+    <a href="#" class="nav-item" data-section="balance">
+      <svg viewBox="0 0 24 24"><path d="M20 3H4v1l9 4.5L22 4V3h-2zm-9 6.5L2 5H0v14h2V7.5l9 4.5 9-4.5V19h2V5h-2l-9 4.5z"/></svg>
+      Balance Sheet
+    </a>
+    <a href="#" class="nav-item" data-section="cashflow">
+      <svg viewBox="0 0 24 24"><path d="M11.5 2C6.81 2 3 5.81 3 10.5S6.81 19 11.5 19h.5v3c4.86-2.34 8-7 8-11.5C20 5.81 16.19 2 11.5 2zm1 14.5h-2v-2h2v2zm0-4h-2c0-3.25 3-3 3-5 0-1.1-.9-2-2-2s-2 .9-2 2h-2c0-2.21 1.79-4 4-4s4 1.79 4 4c0 2.5-3 2.75-3 5z"/></svg>
+      Cash Flow
+    </a>
+    <a href="#" class="nav-item" data-section="forecast">
+      <svg viewBox="0 0 24 24"><path d="M3.5 18.5l6-6 4 4 7-7.5M3 21h18M21 3l-7.5 8L9 7l-6 6"/></svg>
+      Forecasting
+    </a>
+    <a href="#" class="nav-item" data-section="kpis">
+      <svg viewBox="0 0 24 24"><path d="M9 11H7v9h2zm4-7h-2v16h2zm4 4h-2v12h2z"/></svg>
+      KPI Tracker
+    </a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="company-info">
+      <div class="company-avatar">AC</div>
+      <div>
+        <div class="company-name">Apex Corp Ltd.</div>
+        <div class="company-fy">FY 2024–25</div>
+      </div>
+    </div>
+    <div class="last-updated">Updated: <span id="update-time"></span></div>
+  </div>
+</aside>
+
+<!-- MAIN CONTENT -->
+<main class="main-content" id="main-content">
+
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="menu-toggle" id="menu-toggle">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="page-breadcrumb">
+        <span class="breadcrumb-section" id="breadcrumb-title">Overview</span>
+        <span class="breadcrumb-sep">/</span>
+        <span class="breadcrumb-current">Dashboard</span>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div class="period-selector">
+        <button class="period-btn active" data-period="monthly">Monthly</button>
+        <button class="period-btn" data-period="quarterly">Quarterly</button>
+        <button class="period-btn" data-period="annual">Annual</button>
+      </div>
+      <div class="year-selector">
+        <select id="year-select">
+          <option value="2025">FY 2025</option>
+          <option value="2024" selected>FY 2024</option>
+          <option value="2023">FY 2023</option>
+        </select>
+      </div>
+      <div class="alert-badge">
+        <svg viewBox="0 0 24 24"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>
+        <span class="badge-count">3</span>
+      </div>
+      <button class="export-btn" id="export-btn">
+        <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+        Export
+      </button>
+    </div>
+  </header>
+
+  <!-- ALERT BANNER -->
+  <div class="alert-banner" id="alert-banner">
+    <div class="alert-items">
+      <div class="alert-item warning">
+        <svg viewBox="0 0 24 24"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg>
+        Operating expenses up 12% vs last quarter
+      </div>
+      <div class="alert-item success">
+        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+        Revenue target exceeded by 8.3%
+      </div>
+      <div class="alert-item danger">
+        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+        Accounts receivable aging >60 days: ₹4.2L
+      </div>
+    </div>
+    <button class="close-alert" id="close-alert">✕</button>
+  </div>
+
+  <!-- ============ OVERVIEW SECTION ============ -->
+  <section class="section active" id="section-overview">
+
+    <!-- KPI STRIP -->
+    <div class="kpi-strip">
+      <div class="kpi-card" data-trend="up">
+        <div class="kpi-label">Total Revenue</div>
+        <div class="kpi-value" data-target="48.6">₹0L</div>
+        <div class="kpi-meta">
+          <span class="kpi-change positive">↑ 14.2%</span>
+          <span class="kpi-period">vs last year</span>
+        </div>
+        <div class="kpi-sparkline"><canvas id="spark1"></canvas></div>
+      </div>
+      <div class="kpi-card" data-trend="up">
+        <div class="kpi-label">Net Profit</div>
+        <div class="kpi-value" data-target="9.4">₹0L</div>
+        <div class="kpi-meta">
+          <span class="kpi-change positive">↑ 22.7%</span>
+          <span class="kpi-period">vs last year</span>
+        </div>
+        <div class="kpi-sparkline"><canvas id="spark2"></canvas></div>
+      </div>
+      <div class="kpi-card" data-trend="down">
+        <div class="kpi-label">Operating Expenses</div>
+        <div class="kpi-value" data-target="31.2">₹0L</div>
+        <div class="kpi-meta">
+          <span class="kpi-change negative">↑ 12.0%</span>
+          <span class="kpi-period">vs last year</span>
+        </div>
+        <div class="kpi-sparkline"><canvas id="spark3"></canvas></div>
+      </div>
+      <div class="kpi-card" data-trend="up">
+        <div class="kpi-label">Cash & Equivalents</div>
+        <div class="kpi-value" data-target="12.8">₹0L</div>
+        <div class="kpi-meta">
+          <span class="kpi-change positive">↑ 6.1%</span>
+          <span class="kpi-period">vs last year</span>
+        </div>
+        <div class="kpi-sparkline"><canvas id="spark4"></canvas></div>
+      </div>
+      <div class="kpi-card" data-trend="up">
+        <div class="kpi-label">Gross Margin</div>
+        <div class="kpi-value" data-target="38.4" data-suffix="%">0%</div>
+        <div class="kpi-meta">
+          <span class="kpi-change positive">↑ 3.1pp</span>
+          <span class="kpi-period">vs last year</span>
+        </div>
+        <div class="kpi-sparkline"><canvas id="spark5"></canvas></div>
+      </div>
+      <div class="kpi-card" data-trend="up">
+        <div class="kpi-label">Current Ratio</div>
+        <div class="kpi-value" data-target="2.3" data-raw="true">0</div>
+        <div class="kpi-meta">
+          <span class="kpi-change positive">↑ 0.4x</span>
+          <span class="kpi-period">healthy &gt;2.0</span>
+        </div>
+        <div class="kpi-sparkline"><canvas id="spark6"></canvas></div>
+      </div>
+    </div>
+
+    <!-- MAIN CHARTS ROW -->
+    <div class="charts-row">
+      <div class="chart-card large">
+        <div class="chart-header">
+          <div>
+            <div class="chart-title">Revenue vs Profit Trend</div>
+            <div class="chart-subtitle">Monthly performance — FY 2024</div>
+          </div>
+          <div class="chart-legend" id="revLegend"></div>
+        </div>
+        <div class="chart-wrap"><canvas id="revenueTrendChart"></canvas></div>
+      </div>
+      <div class="chart-card medium">
+        <div class="chart-header">
+          <div>
+            <div class="chart-title">Expense Breakdown</div>
+            <div class="chart-subtitle">By category — current period</div>
+          </div>
+        </div>
+        <div class="chart-wrap donut-wrap"><canvas id="expenseDonut"></canvas></div>
+        <div class="donut-legend" id="donutLegend"></div>
+      </div>
+    </div>
+
+    <!-- SECONDARY CHARTS ROW -->
+    <div class="charts-row">
+      <div class="chart-card medium">
+        <div class="chart-header">
+          <div>
+            <div class="chart-title">Cash Flow Waterfall</div>
+            <div class="chart-subtitle">Operating · Investing · Financing</div>
+          </div>
+        </div>
+        <div class="chart-wrap"><canvas id="cashWaterfall"></canvas></div>
+      </div>
+      <div class="chart-card medium">
+        <div class="chart-header">
+          <div>
+            <div class="chart-title">Working Capital Cycle</div>
+            <div class="chart-subtitle">DSO · DPO · DIO (days)</div>
+          </div>
+        </div>
+        <div class="chart-wrap"><canvas id="workingCapital"></canvas></div>
+      </div>
+      <div class="chart-card small">
+        <div class="chart-header">
+          <div>
+            <div class="chart-title">Profitability Ratios</div>
+            <div class="chart-subtitle">vs Industry benchmark</div>
+          </div>
+        </div>
+        <div class="chart-wrap"><canvas id="ratioRadar"></canvas></div>
+      </div>
+    </div>
+
+    <!-- INSIGHTS PANEL -->
+    <div class="insights-panel">
+      <div class="insights-header">
+        <svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 017 7c0 2.38-1.19 4.47-3 5.74V17a1 1 0 01-1 1H9a1 1 0 01-1-1v-2.26C6.19 13.47 5 11.38 5 9a7 7 0 017-7zm2 17v1a2 2 0 01-4 0v-1h4z"/></svg>
+        AI-Powered Insights
+      </div>
+      <div class="insights-grid">
+        <div class="insight-card positive">
+          <div class="insight-icon">📈</div>
+          <div class="insight-content">
+            <div class="insight-title">Revenue Momentum Strong</div>
+            <div class="insight-text">Revenue growth of 14.2% outpaces industry average of 9.1%. Q4 surge driven by new product line contributing ₹6.2L incremental.</div>
+          </div>
+        </div>
+        <div class="insight-card warning">
+          <div class="insight-icon">⚠️</div>
+          <div class="insight-content">
+            <div class="insight-title">OPEX Pressure Building</div>
+            <div class="insight-text">Operating expenses growing faster than revenue at 12% vs 14.2%. Primary driver: payroll (+18%) and marketing (+24%). Action recommended.</div>
+          </div>
+        </div>
+        <div class="insight-card positive">
+          <div class="insight-icon">💰</div>
+          <div class="insight-content">
+            <div class="insight-title">Liquidity Position Healthy</div>
+            <div class="insight-text">Current ratio of 2.3 exceeds the 2.0 benchmark. Cash runway is approx. 4.8 months at current burn. Short-term obligations well-covered.</div>
+          </div>
+        </div>
+        <div class="insight-card danger">
+          <div class="insight-icon">🔴</div>
+          <div class="insight-content">
+            <div class="insight-title">Receivables Aging Risk</div>
+            <div class="insight-text">17% of receivables are overdue >60 days (₹4.2L). Recommend immediate follow-up with top 3 debtors — account for 68% of overdue balance.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ============ INCOME STATEMENT SECTION ============ -->
+  <section class="section" id="section-income">
+    <div class="section-header-row">
+      <h2 class="section-title">Income Statement</h2>
+      <p class="section-desc">Profit & Loss — April 2024 to March 2025</p>
+    </div>
+
+    <div class="charts-row">
+      <div class="chart-card large">
+        <div class="chart-header">
+          <div>
+            <div class="chart-title">Revenue Decomposition</div>
+            <div class="chart-subtitle">Product · Service · Licensing</div>
+          </div>
+        </div>
+        <div class="chart-wrap"><canvas id="revenueStackChart"></canvas></div>
+      </div>
+      <div class="chart-card medium">
+        <div class="chart-header">
+          <div>
+            <div class="chart-title">Gross vs Net Margin</div>
+            <div class="chart-subtitle">Quarterly trend</div>
+          </div>
+        </div>
+        <div class="chart-wrap"><canvas id="marginTrendChart"></canvas></div>
+      </div>
+    </div>
+
+    <div class="financial-table-card">
+      <div class="table-header">
+        <div class="chart-title">Detailed P&L Statement</div>
+        <div class="table-controls">
+          <button class="tab-btn active" data-table="monthly">Monthly</button>
+          <button class="tab-btn" data-table="quarterly">Quarterly</button>
+        </div>
+      </div>
+      <div class="table-scroll">
+        <table class="fin-table" id="plTable">
+          <thead>
+            <tr>
+              <th>Line Item</th>
+              <th>Apr</th><th>May</th><th>Jun</th><th>Jul</th><th>Aug</th>
+              <th>Sep</th><th>Oct</th><th>Nov</th><th>Dec</th><th>Jan</th>
+              <th>Feb</th><th>Mar</th><th class="total-col">Total</th>
+            </tr>
+          </thead>
+          <tbody id="plTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BALANCE SHEET SECTION ============ -->
+  <section class="section" id="section-balance">
+    <div class="section-header-row">
+      <h2 class="section-title">Balance Sheet</h2>
+      <p class="section-desc">Assets, Liabilities & Equity — as on 31 March 2025</p>
+    </div>
+
+    <div class="charts-row">
+      <div class="chart-card medium">
+        <div class="chart-header">
+          <div>
+            <div class="chart-title">Assets Structure</div>
+            <div class="chart-subtitle">Current vs Non-Current</div>
+          </div>
+        </div>
+        <div class="chart-wrap"><canvas id="assetsChart"></canvas></div>
+      </div>
+      <div class="chart-card medium">
+        <div class="chart-header">
+          <div>
+            <div class="chart-title">Liabilities & Equity</div>
+            <div class="chart-subtitle">Capital structure breakdown</div>
+          </div>
+        </div>
+        <div class="chart-wrap"><canvas id="liabChart"></canvas></div>
+      </div>
+      <div class="chart-card medium">
+        <div class="chart-header">
+          <div>
+            <div class="chart-title">Balance Sheet Trend</div>
+            <div class="chart-subtitle">Assets · Liabilities — 3Y view</div>
+          </div>
+        </div>
+        <div class="chart-wrap"><canvas id="bsTrendChart"></canvas></div>
+      </div>
+    </div>
+
+    <div class="bs-cards-row">
+      <div class="bs-block assets-block">
+        <div class="bs-block-title">Assets</div>
+        <div class="bs-section">
+          <div class="bs-section-label">Current Assets</div>
+          <div class="bs-line"><span>Cash & Bank</span><span>₹12.8L</span></div>
+          <div class="bs-line"><span>Accounts Receivable</span><span>₹18.4L</span></div>
+          <div class="bs-line"><span>Inventory</span><span>₹9.1L</span></div>
+          <div class="bs-line"><span>Prepaid Expenses</span><span>₹2.3L</span></div>
+          <div class="bs-line subtotal"><span>Total Current Assets</span><span>₹42.6L</span></div>
+        </div>
+        <div class="bs-section">
+          <div class="bs-section-label">Non-Current Assets</div>
+          <div class="bs-line"><span>Property & Equipment</span><span>₹28.5L</span></div>
+          <div class="bs-line"><span>Intangible Assets</span><span>₹6.2L</span></div>
+          <div class="bs-line"><span>Long-term Investments</span><span>₹11.7L</span></div>
+          <div class="bs-line subtotal"><span>Total Non-Current Assets</span><span>₹46.4L</span></div>
+        </div>
+        <div class="bs-line grand-total"><span>TOTAL ASSETS</span><span>₹89.0L</span></div>
+      </div>
+
+      <div class="bs-block liab-block">
+        <div class="bs-block-title">Liabilities & Equity</div>
+        <div class="bs-section">
+          <div class="bs-section-label">Current Liabilities</div>
+          <div class="bs-line"><span>Accounts Payable</span><span>₹8.7L</span></div>
+          <div class="bs-line"><span>Short-term Loans</span><span>₹5.2L</span></div>
+          <div class="bs-line"><span>Accrued Expenses</span><span>₹4.1L</span></div>
+          <div class="bs-line subtotal"><span>Total Current Liabilities</span><span>₹18.0L</span></div>
+        </div>
+        <div class="bs-section">
+          <div class="bs-section-label">Long-term Liabilities</div>
+          <div class="bs-line"><span>Long-term Debt</span><span>₹22.4L</span></div>
+          <div class="bs-line"><span>Deferred Tax</span><span>₹3.1L</span></div>
+          <div class="bs-line subtotal"><span>Total LT Liabilities</span><span>₹25.5L</span></div>
+        </div>
+        <div class="bs-section">
+          <div class="bs-section-label">Shareholders' Equity</div>
+          <div class="bs-line"><span>Share Capital</span><span>₹20.0L</span></div>
+          <div class="bs-line"><span>Retained Earnings</span><span>₹25.5L</span></div>
+          <div class="bs-line subtotal"><span>Total Equity</span><span>₹45.5L</span></div>
+        </div>
+        <div class="bs-line grand-total"><span>TOTAL L + E</span><span>₹89.0L</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CASH FLOW SECTION ============ -->
+  <section class="section" id="section-cashflow">
+    <div class="section-header-row">
+      <h2 class="section-title">Cash Flow Statement</h2>
+      <p class="section-desc">Sources and uses of cash — FY 2024</p>
+    </div>
+
+    <div class="kpi-strip" style="grid-template-columns: repeat(3, 1fr);">
+      <div class="kpi-card" style="--accent: #22c55e;">
+        <div class="kpi-label">Operating Cash Flow</div>
+        <div class="kpi-value">₹14.2L</div>
+        <div class="kpi-meta"><span class="kpi-change positive">↑ 18.3%</span><span class="kpi-period">YoY</span></div>
+      </div>
+      <div class="kpi-card" style="--accent: #f59e0b;">
+        <div class="kpi-label">Investing Cash Flow</div>
+        <div class="kpi-value">−₹8.6L</div>
+        <div class="kpi-meta"><span class="kpi-change negative">Capex heavy</span><span class="kpi-period">expansion phase</span></div>
+      </div>
+      <div class="kpi-card" style="--accent: #3b82f6;">
+        <div class="kpi-label">Financing Cash Flow</div>
+        <div class="kpi-value">₹3.1L</div>
+        <div class="kpi-meta"><span class="kpi-change positive">New loan</span><span class="kpi-period">term debt</span></div>
+      </div>
+    </div>
+
+    <div class="charts-row">
+      <div class="chart-card large">
+        <div class="chart-header">
+          <div>
+            <div class="chart-title">Monthly Cash Flow</div>
+            <div class="chart-subtitle">Operating · Investing · Financing · Net</div>
+          </div>
+        </div>
+        <div class="chart-wrap"><canvas id="monthlyCfChart"></canvas></div>
+      </div>
+      <div class="chart-card medium">
+        <div class="chart-header">
+          <div>
+            <div class="chart-title">Cash Burn vs Runway</div>
+            <div class="chart-subtitle">Cumulative cash position</div>
+          </div>
+        </div>
+        <div class="chart-wrap"><canvas id="cashRunwayChart"></canvas></div>
+      </div>
+    </div>
+
+    <div class="cf-breakdown-row">
+      <div class="cf-block">
+        <div class="cf-block-title">Operating Activities</div>
+        <div class="cf-line positive"><span>Net Income</span><span>+₹9.4L</span></div>
+        <div class="cf-line positive"><span>Depreciation & Amortization</span><span>+₹3.2L</span></div>
+        <div class="cf-line negative"><span>Increase in Receivables</span><span>−₹2.8L</span></div>
+        <div class="cf-line positive"><span>Increase in Payables</span><span>+₹1.9L</span></div>
+        <div class="cf-line negative"><span>Inventory Build-up</span><span>−₹1.1L</span></div>
+        <div class="cf-total"><span>Net Operating CF</span><span>+₹14.2L</span></div>
+      </div>
+      <div class="cf-block">
+        <div class="cf-block-title">Investing Activities</div>
+        <div class="cf-line negative"><span>Capex — Machinery</span><span>−₹5.8L</span></div>
+        <div class="cf-line negative"><span>IT Infrastructure</span><span>−₹2.1L</span></div>
+        <div class="cf-line positive"><span>Sale of Old Equipment</span><span>+₹0.8L</span></div>
+        <div class="cf-line negative"><span>Long-term Investments</span><span>−₹1.5L</span></div>
+        <div class="cf-total negative"><span>Net Investing CF</span><span>−₹8.6L</span></div>
+      </div>
+      <div class="cf-block">
+        <div class="cf-block-title">Financing Activities</div>
+        <div class="cf-line positive"><span>Term Loan Proceeds</span><span>+₹8.0L</span></div>
+        <div class="cf-line negative"><span>Loan Repayment</span><span>−₹3.2L</span></div>
+        <div class="cf-line negative"><span>Dividend Paid</span><span>−₹1.7L</span></div>
+        <div class="cf-total"><span>Net Financing CF</span><span>+₹3.1L</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FORECASTING SECTION ============ -->
+  <section class="section" id="section-forecast">
+    <div class="section-header-row">
+      <h2 class="section-title">Forecasting & Budgeting</h2>
+      <p class="section-desc">12-month forward projection with scenario analysis</p>
+    </div>
+
+    <div class="scenario-bar">
+      <div class="scenario-label">Scenario:</div>
+      <button class="scenario-btn active" data-scenario="base">Base Case</button>
+      <button class="scenario-btn" data-scenario="bull">Bull Case (+20%)</button>
+      <button class="scenario-btn" data-scenario="bear">Bear Case (−15%)</button>
+      <div class="scenario-info" id="scenario-info">Moderate growth, stable margins assumed</div>
+    </div>
+
+    <div class="charts-row">
+      <div class="chart-card large">
+        <div class="chart-header">
+          <div>
+            <div class="chart-title">Revenue Forecast — Next 12 Months</div>
+            <div class="chart-subtitle">Actuals + Projected with confidence bands</div>
+          </div>
+        </div>
+        <div class="chart-wrap"><canvas id="forecastChart"></canvas></div>
+      </div>
+      <div class="chart-card medium">
+        <div class="chart-header">
+          <div>
+            <div class="chart-title">Budget vs Actual</div>
+            <div class="chart-subtitle">Variance analysis — YTD</div>
+          </div>
+        </div>
+        <div class="chart-wrap"><canvas id="budgetChart"></canvas></div>
+      </div>
+    </div>
+
+    <div class="forecast-table-card">
+      <div class="chart-title" style="padding: 1.5rem 2rem 0">12-Month Financial Projection</div>
+      <div class="table-scroll">
+        <table class="fin-table" id="forecastTable">
+          <thead>
+            <tr>
+              <th>Metric</th>
+              <th>Apr '25</th><th>May '25</th><th>Jun '25</th><th>Jul '25</th>
+              <th>Aug '25</th><th>Sep '25</th><th>Oct '25</th><th>Nov '25</th>
+              <th>Dec '25</th><th>Jan '26</th><th>Feb '26</th><th>Mar '26</th>
+              <th class="total-col">FY Total</th>
+            </tr>
+          </thead>
+          <tbody id="forecastTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="budget-controls">
+      <div class="chart-title">Budget Planning Parameters</div>
+      <div class="controls-grid">
+        <div class="control-group">
+          <label>Revenue Growth Rate (%)</label>
+          <input type="range" min="0" max="40" value="18" id="growthSlider" />
+          <div class="slider-val"><span id="growthVal">18%</span></div>
+        </div>
+        <div class="control-group">
+          <label>Gross Margin Target (%)</label>
+          <input type="range" min="20" max="60" value="40" id="marginSlider" />
+          <div class="slider-val"><span id="marginVal">40%</span></div>
+        </div>
+        <div class="control-group">
+          <label>Opex Growth Rate (%)</label>
+          <input type="range" min="0" max="30" value="10" id="opexSlider" />
+          <div class="slider-val"><span id="opexVal">10%</span></div>
+        </div>
+        <div class="control-group">
+          <label>Tax Rate (%)</label>
+          <input type="range" min="15" max="35" value="25" id="taxSlider" />
+          <div class="slider-val"><span id="taxVal">25%</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ KPI SECTION ============ -->
+  <section class="section" id="section-kpis">
+    <div class="section-header-row">
+      <h2 class="section-title">KPI Tracker</h2>
+      <p class="section-desc">Key performance indicators vs targets and benchmarks</p>
+    </div>
+
+    <div class="kpi-full-grid">
+      <div class="kpi-full-card">
+        <div class="kpi-full-name">Return on Equity (ROE)</div>
+        <div class="kpi-full-value">20.7%</div>
+        <div class="kpi-progress-wrap">
+          <div class="kpi-progress" style="--prog: 69; --col: #22c55e;"></div>
+        </div>
+        <div class="kpi-full-meta"><span>Target: 25%</span><span class="bench">Industry: 18%</span></div>
+      </div>
+      <div class="kpi-full-card">
+        <div class="kpi-full-name">Return on Assets (ROA)</div>
+        <div class="kpi-full-value">10.6%</div>
+        <div class="kpi-progress-wrap">
+          <div class="kpi-progress" style="--prog: 70; --col: #22c55e;"></div>
+        </div>
+        <div class="kpi-full-meta"><span>Target: 12%</span><span class="bench">Industry: 8%</span></div>
+      </div>
+      <div class="kpi-full-card">
+        <div class="kpi-full-name">Debt-to-Equity Ratio</div>
+        <div class="kpi-full-value">0.61x</div>
+        <div class="kpi-progress-wrap">
+          <div class="kpi-progress" style="--prog: 39; --col: #f59e0b;"></div>
+        </div>
+        <div class="kpi-full-meta"><span>Target: &lt;0.5x</span><span class="bench">Industry: 0.8x</span></div>
+      </div>
+      <div class="kpi-full-card">
+        <div class="kpi-full-name">EBITDA Margin</div>
+        <div class="kpi-full-value">24.3%</div>
+        <div class="kpi-progress-wrap">
+          <div class="kpi-progress" style="--prog: 81; --col: #22c55e;"></div>
+        </div>
+        <div class="kpi-full-meta"><span>Target: 25%</span><span class="bench">Industry: 20%</span></div>
+      </div>
+      <div class="kpi-full-card">
+        <div class="kpi-full-name">Inventory Turnover</div>
+        <div class="kpi-full-value">5.3x</div>
+        <div class="kpi-progress-wrap">
+          <div class="kpi-progress" style="--prog: 66; --col: #f59e0b;"></div>
+        </div>
+        <div class="kpi-full-meta"><span>Target: 6x</span><span class="bench">Industry: 4x</span></div>
+      </div>
+      <div class="kpi-full-card">
+        <div class="kpi-full-name">Days Sales Outstanding</div>
+        <div class="kpi-full-value">38 days</div>
+        <div class="kpi-progress-wrap">
+          <div class="kpi-progress" style="--prog: 63; --col: #f59e0b;"></div>
+        </div>
+        <div class="kpi-full-meta"><span>Target: 30 days</span><span class="bench">Industry: 45 days</span></div>
+      </div>
+      <div class="kpi-full-card">
+        <div class="kpi-full-name">Quick Ratio</div>
+        <div class="kpi-full-value">1.85x</div>
+        <div class="kpi-progress-wrap">
+          <div class="kpi-progress" style="--prog: 92; --col: #22c55e;"></div>
+        </div>
+        <div class="kpi-full-meta"><span>Target: &gt;1.5x</span><span class="bench">Industry: 1.2x</span></div>
+      </div>
+      <div class="kpi-full-card">
+        <div class="kpi-full-name">Asset Turnover</div>
+        <div class="kpi-full-value">0.55x</div>
+        <div class="kpi-progress-wrap">
+          <div class="kpi-progress" style="--prog: 55; --col: #f59e0b;"></div>
+        </div>
+        <div class="kpi-full-meta"><span>Target: 0.7x</span><span class="bench">Industry: 0.5x</span></div>
+      </div>
+    </div>
+
+    <div class="charts-row" style="margin-top:1.5rem">
+      <div class="chart-card large">
+        <div class="chart-header">
+          <div>
+            <div class="chart-title">KPI Benchmark Comparison</div>
+            <div class="chart-subtitle">Company vs Industry vs Target</div>
+          </div>
+        </div>
+        <div class="chart-wrap"><canvas id="kpiBenchChart"></canvas></div>
+      </div>
+      <div class="chart-card medium">
+        <div class="chart-header">
+          <div>
+            <div class="chart-title">Financial Health Score</div>
+            <div class="chart-subtitle">Composite radar — 6 dimensions</div>
+          </div>
+        </div>
+        <div class="chart-wrap"><canvas id="healthRadar"></canvas></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div class="loading-overlay" id="loadingOverlay">
+  <div class="loader-content">
+    <div class="loader-ring"></div>
+    <div class="loader-text">Loading Financial Data…</div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
